@@ -48,20 +48,18 @@
 <i class="fa fa-shopping-cart" aria-hidden="true"></i> Quick Mart Admin
 </a>
 <div class="collapse navbar-collapse" id="navbarQuickMart">
-
 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" th:href="@{/adminhomepage}">Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" th:href="@{/allproducts}">Products</a></li>
-          <li class="nav-item"><a class="nav-link" th:href="@{/admincategories}">Categories</a></li>
-          <li class="nav-item"><a class="nav-link" th:href="@{/adminusers}">Users</a></li>
-          <li class="nav-item"><a class="nav-link" th:href="@{/adminorders}">Orders</a></li>
-          <li class="nav-item"><a class="nav-link" th:href="@{/adminprofile}">Profile</a></li>
-		  <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
-        </ul>
+<li class="nav-item"><a class="nav-link active" th:href="@{/adminhomepage}">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/allproducts}">Products</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/admincategories}">Categories</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/adminusers}">Users</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/adminorders}">Orders</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/adminprofile}">Profile</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+</ul>
 </div>
 </div>
 </nav>
-<!-- Flash Messages -->
 <div class="container mt-3">
 <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
 <span th:text="${message}"></span>
@@ -72,7 +70,6 @@
 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
 </div>
- 
 <div class="container my-5">
 <div class="d-flex justify-content-between align-items-center mb-4">
 <h1 class="text-primary">Category List</h1>
@@ -113,11 +110,9 @@
 </div>
 </div>
 </div>
- 
-<!-- Add Category Modal -->
 <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
 <div class="modal-dialog">
-<form th:action="@{/categories/add}" method="post" enctype="multipart/form-data" class="modal-content">
+<form th:action="@{/categories/add}" method="post" class="modal-content">
 <div class="modal-header">
 <h5 class="modal-title" id="addCategoryModalLabel">Add Category</h5>
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -128,8 +123,8 @@
 <input type="text" class="form-control" id="add-categoryName" name="categoryName" required>
 </div>
 <div class="mb-3">
-<label for="add-categoryImage" class="form-label">Category Image</label>
-<input type="file" class="form-control" id="add-categoryImage" name="imageFile" accept="image/*" required>
+<label for="add-categoryImage" class="form-label">Category Image URL</label>
+<input type="text" class="form-control" id="add-categoryImage" name="categoryImage" required>
 </div>
 </div>
 <div class="modal-footer">
@@ -139,11 +134,9 @@
 </form>
 </div>
 </div>
- 
-<!-- Edit Category Modal -->
 <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
 <div class="modal-dialog">
-<form id="editCategoryForm" method="post" enctype="multipart/form-data" class="modal-content">
+<form id="editCategoryForm" method="post" class="modal-content">
 <div class="modal-header">
 <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -155,8 +148,8 @@
 <input type="text" class="form-control" id="edit-categoryName" name="categoryName" required>
 </div>
 <div class="mb-3">
-<label for="edit-categoryImage" class="form-label">Category Image</label>
-<input type="file" class="form-control" id="edit-categoryImage" name="imageFile" accept="image/*">
+<label for="edit-categoryImage" class="form-label">Category Image URL</label>
+<input type="text" class="form-control" id="edit-categoryImage" name="categoryImage">
 </div>
 </div>
 <div class="modal-footer">
@@ -166,7 +159,6 @@
 </form>
 </div>
 </div>
- 
 <footer class="bg-light py-4 mt-5">
 <div class="container text-center">
 <p class="mb-0">&copy; 2025 Quick Mart. All rights reserved.</p>
@@ -187,11 +179,15 @@
 
             var name = button.getAttribute('data-name');
 
+            var image = button.getAttribute('data-image');
+
             // Set values in modal
 
             document.getElementById('edit-categoryId').value = id;
 
             document.getElementById('edit-categoryName').value = name;
+
+            document.getElementById('edit-categoryImage').value = image;
 
             document.getElementById('editCategoryForm').setAttribute('action', '/categories/edit/' + id);
 

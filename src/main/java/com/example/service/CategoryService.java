@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.model.Category;
 import com.example.repository.CategoryRepository;
@@ -14,6 +15,9 @@ public class CategoryService
 {
 	@Autowired
 	CategoryRepository cr;
+	
+	@Autowired
+	ProductService productService;
 
 	public List<Category> getAllCategories() 
 	{
@@ -45,6 +49,17 @@ public class CategoryService
 		// TODO Auto-generated method stub
 		
 	}
+
+	   @Transactional
+	    public void deleteCategoryAndProducts(int categoryId) {
+	        // Step 1: Delete all products belonging to the specified category
+	        productService.deleteProductsByCategoryId(categoryId);
+	        
+	        // Step 2: Delete the category itself
+	        cr.deleteById(categoryId);
+	    }
+
+	
 	
 	
 

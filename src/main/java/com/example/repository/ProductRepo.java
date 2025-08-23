@@ -14,4 +14,6 @@ public interface ProductRepo extends JpaRepository<Product,Integer>{
 	Product findById(int id);
 
 	List<Product> findByCategoryId(int categoryId);
+
+	void deleteAllByCategoryId(int id);
 }

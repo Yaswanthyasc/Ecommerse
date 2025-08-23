@@ -65,6 +65,7 @@ public class SecurityConfig {
 	        .formLogin(form -> {
 	            form.loginPage("/req/login").permitAll();
 	            form.successHandler(successHandler);
+	            form.failureUrl("/req/login?error=true"); 
 	        })
 	        .logout(logout -> {
 	            logout.logoutUrl("/logout")

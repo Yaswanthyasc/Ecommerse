@@ -70,6 +70,11 @@ public class OrdersController {
 		    for (Cart cart : cartItems) {
 		        Product product = productService.getProductById(cart.getProductId());
 		        if (product != null) {
+		        	  // Decrease stock after ordering
+	                int newStock = product.getStockQuantity() - cart.getQuantity();
+	                product.setStockQuantity(Math.max(newStock, 0)); // Prevent negative stock
+	                productService.addProduct(product); // Save updated product
+	 
 		        	
 		        	totalAmount+=cart.getQuantity()*product.getPrice();
 		        }

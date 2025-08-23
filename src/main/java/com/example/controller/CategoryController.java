@@ -1,6 +1,7 @@
 package com.example.controller;
  
  
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.model.Category;
 import com.example.model.Product;
 import com.example.service.CategoryService;
+import com.example.service.ProductService;
  
  
 @Controller
@@ -21,6 +23,9 @@ public class CategoryController {
     public CategoryController(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
+    
+    @Autowired
+    ProductService productService;
  
     @GetMapping("/admincategories")
     public String listCategories(Model model) {
@@ -88,6 +93,9 @@ public class CategoryController {
     	    }
     	
         categoryService.deleteCategoryById(id);
+        categoryService.deleteCategoryAndProducts(id); 
+        
+        
         return "redirect:/admincategories";
     }
 }

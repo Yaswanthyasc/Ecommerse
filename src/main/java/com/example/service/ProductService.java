@@ -70,5 +70,13 @@ public class ProductService
 
 	
 
+	public void deleteProductsByCategoryId(int categoryId) {
+		// TODO Auto-generated method stub
+		rp.deleteAllByCategoryId(categoryId);
+		
+	}
+
+	
+
 	
 }
