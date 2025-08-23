@@ -12,8 +12,6 @@ import lombok.NoArgsConstructor;
 @Data
 @Entity
 @Table(name="cart")
-@AllArgsConstructor
-@NoArgsConstructor
 public class Cart{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
