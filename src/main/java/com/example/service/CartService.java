@@ -20,66 +20,43 @@ import jakarta.transaction.Transactional;
 public class CartService {
 	@Autowired
 	CartRepository cr;
-	
-	public Cart addCart(Cart c)
-	{
+
+	public Cart addCart(Cart c) {
 		return cr.save(c);
-		
+
 	}
 
-	
-
-	public Cart getCartDetailsByUserIdAndProductId(int id, int productId) 
-	{
-		return cr.findAllByUserIdAndProductId(id,productId);
+	public Cart getCartDetailsByUserIdAndProductId(int id, int productId) {
+		return cr.findAllByUserIdAndProductId(id, productId);
 	}
-
-
 
 	public List<Cart> getAllCartItemsByUserrId(int id) {
 		// TODO Auto-generated method stub
 		return cr.findAllByUserId(id);
-		
+
 	}
 
-
-
-	public boolean deleteCartItem(int cartId) 
-	{
-		Cart c=cr.findById(cartId).get();
-		if(c!=null)
-		{
+	public boolean deleteCartItem(int cartId) {
+		Cart c = cr.findById(cartId).get();
+		if (c != null) {
 			cr.delete(c);
 			return true;
-			
+
 		}
 		return false;
 	}
 
-
-
-	public List<Cart> getCartItems(int  id) {
+	public List<Cart> getCartItems(int id) {
 		// TODO Auto-generated method stub
 		return cr.findAllByUserId(id);
 	}
 
-
-
-@Transactional
+	@Transactional
 	public String deleteAllCartItemsUsingUserrId(int id) {
 		// TODO Auto-generated method stub
 		System.out.println(cr.deleteAllByUserId(id));
 		return "DELETED SUCCESSFULLY";
-		
+
 	}
-
-
-
-    
-
-
-	
-	
-	
 
 }

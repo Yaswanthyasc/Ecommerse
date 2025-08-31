@@ -1,5 +1,6 @@
 package com.example.controller;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,22 +17,20 @@ import com.example.service.CategoryService;
 public class HomeController {
 
 	@Autowired
-    private CategoryService categoryService;
+	private CategoryService categoryService;
 
-    
-
-    @GetMapping("/home")
-    public String home(Model model) {
-        List<Category> categories = categoryService.getAllCategories();
-
-
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
-            return "redirect:/req/login"; // Redirect to login page if not authenticated
+	@GetMapping("/home")
+	public String home(Model model,Principal principal) {
+		
+		if (principal == null) {
+            return "redirect:/index";
         }
-        model.addAttribute("categoryList", categories);
-        model.addAttribute("user", authentication.getName());
-        return "home"; 
-    }
+
+		List<Category> categories = categoryService.getAllCategories();
+
+	
+		model.addAttribute("categoryList", categories);
+		model.addAttribute("user", principal.getName());
+		return "home";
+	}
 }

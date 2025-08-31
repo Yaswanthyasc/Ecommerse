@@ -1,8 +1,6 @@
 package com.example.controller;
 
-import java.security.Principal;
-import java.util.List;
-
+import com.example.service.UserrService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -10,43 +8,37 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.example.model.Userr;
-import com.example.service.UserrService;
-
 @Controller
 public class AdminController {
-	
-	@Autowired
-	UserrService us;
-	
-	
-	
-	@GetMapping("/adminhomepage")
-	public String adminHome( Model model)
-	{
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
-            return "redirect:/req/login"; // Redirect to login page if not authenticated
+    @Autowired
+    private UserrService userrService;
+
+    @GetMapping("/adminhomepage")
+    public String adminHome(Model model) {
+        if (!isAdmin()) {
+            return "redirect:/index";
         }
-        String admin=authentication.getName();
+
+        String admin = SecurityContextHolder.getContext().getAuthentication().getName();
         model.addAttribute("admin", admin);
-		return "adminhomepage";
-	}
-	
-	
-	@GetMapping("/adminusers")
-	public String getAllUserrs(Model model)
-	{
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return "adminhomepage";
+    }
 
-        if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
-            return "redirect:/req/login"; // Redirect to login page if not authenticated
+    @GetMapping("/adminusers")
+    public String getAllUserrs(Model model) {
+        if (!isAdmin()) {
+            return "redirect:/index";
         }
-        model.addAttribute("userList",us.getAllUserrs());
-        return "adminusers";
-        
-	}
-	
 
+        model.addAttribute("userList", userrService.getAllUserrs());
+        return "adminusers";
+    }
+
+    private boolean isAdmin() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.isAuthenticated() &&
+               auth.getAuthorities().stream()
+                   .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+    }
 }
